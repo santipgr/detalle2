@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Flores de para mamor 🌻🍁</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="container">
+    <div class="envelope">
+      <div class="envelope-inner">
+
+        <!-- Frente de la carta -->
+        <div class="envelope-front">
+          <div class="postage-stamp">
+            <svg fill="currentColor" version="1.1" xmlns="http://www.w3.org/2000/svg" 
+              viewBox="0 0 300 300" xml:space="preserve">
+              <path d="M253.98,257.652c0-8.568,8.568-17.748,17.136-18.361c-1.224-4.895-1.224-10.402-0.611-15.299 ..."></path>
+            </svg>
+          </div>
+          <div class="address">
+            <p><span>Para:</span> <span>Mi hermosa preciosa👑❤️</span></p>
+            <p><span>De:</span> <span>Tu chiquito / el chico frio</span></p>
+          </div>
+        </div>
+
+        <!-- Reverso con la carta -->
+        <div class="envelope-back">
+          <div class="top-fold"></div>
+          <div class="letter">
+            <img src="Huella_miamor.png" 
+                alt="love1" class="custom-image">
+
+            <p>Para mi hermosa preciosa, por mas enojos, peleas y boludeces nunca van a faltar los pequeños detallesito para mi bb 👑❤️ </p>
+            <p>Gracias por ser mi compañera de vida, mi apoyo incondicional y mi amor eterno. Sos esa mujer que ilumina mis días y la razón de mi felicidad y enojos jajaj. Te amo con todo mi corazón, hoy y siempre.</p>
+            <span class="highlight">¡Te Amo!</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 🌼 Botón debajo de la carta -->
+    <p></p>
+    <p></p>
+    <button id="goToFlowers" class="letter-button"> Ver tus flores ➡🌻</button>
+  </div>
+
+  <!-- 🎵 Audio oculto -->
+  <audio id="bg-music" loop>
+    <source src="flormusica.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
+  </audio>
+
+  <script>
+    const envelope = document.querySelector(".envelope");
+    const music = document.getElementById("bg-music");
+
+    // Abrir/cerrar carta + reproducir música en el primer click
+    envelope.addEventListener("click", () => {
+      envelope.classList.toggle("open");
+
+      if (music.paused) {
+        music.play().catch(err => {
+          console.log("El navegador bloqueó el autoplay hasta interacción:", err);
+        });
+      }
+    });
+
+    // Redirigir al index1 al tocar el botón
+    document.getElementById("goToFlowers").addEventListener("click", () => {
+      window.location.href = "index1.html";
+    });
+  </script>
+</body>
+</html>
